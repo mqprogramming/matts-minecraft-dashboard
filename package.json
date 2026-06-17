@@ -1,0 +1,56 @@
+{
+  "name": "mc-dashboard",
+  "version": "1.0.0",
+  "description": "Minecraft Server Manager",
+  "main": "electron/main.js",
+  "homepage": "./",
+  "scripts": {
+    "start": "react-scripts start",
+    "build": "react-scripts build",
+    "electron": "electron .",
+    "dev": "concurrently \"cross-env BROWSER=none npm start\" \"wait-on http://localhost:3000 && cross-env ELECTRON_START_URL=http://localhost:3000 electron .\"",
+    "dist": "npm run build && electron-builder",
+    "dist:all": "npm run build && electron-builder --mac --win"
+  },
+  "build": {
+    "appId": "com.mcdashboard.app",
+    "productName": "MC Dashboard",
+    "files": ["build/**/*", "electron/**/*", "node_modules/**/*"],
+    "extraMetadata": {
+      "main": "electron/main.js"
+    },
+    "directories": { "buildResources": "assets" },
+    "win": {
+      "target": [{ "target": "nsis", "arch": ["x64"] },     
+      { "target": "portable", "arch": ["x64"] }],
+      "icon": "assets/icon.ico"
+    },
+    "mac": {
+      "target": ["dmg", "zip"]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    }
+  },
+  "dependencies": {
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "react-scripts": "5.0.1",
+    "node-ssh": "^13.2.0",
+    "lucide-react": "^0.383.0"
+  },
+  "devDependencies": {
+    "electron": "^28.0.0",
+    "electron-builder": "^24.0.0",
+    "concurrently": "^8.0.0",
+    "cross-env": "^7.0.0",
+    "wait-on": "^7.0.0"
+  },
+  "browserslist": {
+    "production": ["last 1 electron version"],
+    "development": ["last 1 electron version"]
+  }
+}
